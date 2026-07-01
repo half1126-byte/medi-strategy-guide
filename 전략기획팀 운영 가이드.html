@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전략기획팀 운영 가이드 · 메디앤메디</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --navy:#0d1b2a;
+  --navy-2:#1a2d42;
+  --navy-3:#243a52;
+  --navy-10:#f0f3f7;
+  --navy-20:#dde3ea;
+  --navy-50:#8699ac;
+  --yellow:#fae937;
+  --yellow-d:#d4c400;
+  --yellow-10:#fefce8;
+  --teal:#00a290;
+  --teal-10:#e6f5f4;
+  --white:#ffffff;
+  --ink:#111111;
+  --gray:#8a8f9a;
+  --ltgray:#e2e4e9;
+  --ok:#2f8a5b;
+  --warn:#b9821f;
+  --risk:#b14b3e;
+  --font:"Pretendard","Pretendard Variable",-apple-system,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.75;word-break:keep-all;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+b{color:var(--navy)}
+a{color:var(--teal)}
+@media print{.nav{display:none}.hero{min-height:auto;padding:70px 24px}section{padding:46px 24px}.reveal{opacity:1!important;transform:none!important}}
+
+/* ── NAV ─────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--ltgray);box-shadow:0 1px 8px rgba(13,27,42,.06)}
+.nav .in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:4px}
+.nav .brand{font-size:14px;font-weight:900;color:var(--navy);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+.nav .brand em{font-style:normal;background:var(--navy);color:var(--yellow);font-size:11px;font-weight:800;padding:3px 9px;border-radius:5px;letter-spacing:.02em}
+.nav a.lk{font-size:12.5px;font-weight:700;color:var(--navy-50);text-decoration:none;padding:7px 10px;border-radius:7px;white-space:nowrap;transition:all .15s}
+.nav a.lk:hover{color:var(--navy);background:var(--navy-10)}
+.nav a.lk.hot{color:var(--navy);font-weight:900;background:var(--yellow);border-radius:7px}
+@media(max-width:800px){.nav a.lk{padding:6px 7px;font-size:11.5px}.nav .brand em{display:none}.nav a.lk.hot{display:none}}
+
+/* ── LAYOUT ──────────────────────────── */
+section{padding:88px 24px;border-bottom:1px solid #eff1f4}
+.wrap{max-width:1080px;margin:0 auto}
+.bg-light{background:var(--navy-10)}
+.bg-navy{background:var(--navy);color:#fff}
+.bg-navy h2.t,.bg-navy h3{color:#fff}
+.bg-navy .kicker{color:rgba(250,233,55,.7)}
+.bg-navy .kicker .n{background:var(--yellow);color:var(--navy)}
+.bg-navy .lead{color:rgba(255,255,255,.72)}
+.bg-navy b{color:var(--yellow)}
+
+/* ── KICKER ──────────────────────────── */
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--navy-50);margin-bottom:14px;display:flex;align-items:center;gap:8px;text-transform:uppercase}
+.kicker .n{display:inline-flex;min-width:26px;height:26px;padding:0 8px;border-radius:100px;background:var(--navy);color:var(--yellow);align-items:center;justify-content:center;font-size:11px;font-weight:900}
+h2.t{font-size:clamp(24px,3.8vw,38px);margin-bottom:16px;color:var(--navy);letter-spacing:-.03em;line-height:1.2;font-weight:900}
+.lead{font-size:clamp(15px,1.8vw,17.5px);color:#4a5568;max-width:760px;line-height:1.85}
+
+/* ── HERO ────────────────────────────── */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding:100px 24px 80px;background:var(--navy)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#0d1b2a 0%,#112035 50%,#0a1e2a 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .ey{font-size:11px;font-weight:800;letter-spacing:.14em;color:rgba(250,233,55,.6);text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.05;color:#fff;font-weight:900;letter-spacing:-.04em}
+.hero h1 .a{color:var(--yellow);display:block}
+.hero .sub{margin-top:26px;font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.6);max-width:560px;line-height:1.75;font-weight:400}
+.hero .meta{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.3);letter-spacing:.02em}
+.hero .chips{margin-top:34px;display:flex;gap:9px;flex-wrap:wrap}
+.hero .chip{border:1px solid rgba(255,255,255,.12);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:700;color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);transition:all .2s}
+.hero .chip:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.hero .chip.hl{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+/* deco */
+.hero .d1{position:absolute;right:-8%;top:-15%;width:56vw;max-width:680px;height:56vw;max-height:680px;border:1.5px solid rgba(250,233,55,.08);border-radius:50%;z-index:1}
+.hero .d2{position:absolute;right:10%;top:12%;width:20vw;max-width:240px;height:20vw;max-height:240px;background:rgba(250,233,55,.04);border-radius:50%;z-index:1}
+.hero .d3{position:absolute;left:-5%;bottom:-20%;width:44vw;max-width:520px;height:44vw;max-height:520px;border:1px solid rgba(255,255,255,.04);border-radius:50%;z-index:1}
+
+/* ── PURPOSE TABLE ───────────────────── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.cmp-card{border-radius:16px;padding:26px;border:1.5px solid var(--ltgray);background:#fff}
+.cmp-card.active{border-color:var(--navy);background:var(--navy-10)}
+.cmp-card .ct{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--navy-50);text-transform:uppercase;margin-bottom:10px}
+.cmp-card.active .ct{color:var(--navy)}
+.cmp-card h3{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.cmp-card .cd{font-size:14px;color:#4a5568;line-height:1.7}
+.cmp-card .tag{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:100px;background:var(--ltgray);color:var(--gray)}
+.cmp-card.active .tag{background:var(--navy);color:var(--yellow)}
+@media(max-width:600px){.cmp{grid-template-columns:1fr}}
+
+/* ── ORG CHART ───────────────────────── */
+.org{display:flex;flex-direction:column;align-items:center;margin-top:36px}
+.ob{border-radius:12px;padding:13px 26px;text-align:center;font-size:14px;font-weight:800;min-width:160px;border:2px solid var(--ltgray);background:#fff;color:var(--navy);line-height:1.35}
+.ob .ss{font-size:11.5px;font-weight:600;color:var(--gray);margin-top:3px}
+.ob.top{background:var(--navy-2);color:#fff;border-color:var(--navy-2)}
+.ob.top .ss{color:rgba(255,255,255,.55)}
+.ob.main{background:var(--navy);color:#fff;border-color:var(--navy);font-size:15px}
+.ob.main .ss{color:rgba(250,233,55,.7)}
+.ol{width:2px;height:26px;background:var(--navy-20);margin:0 auto}
+.orow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.osub{display:flex;flex-direction:column;align-items:center}
+.ob.sub{font-size:13px;padding:10px 18px;min-width:120px;background:var(--navy-10);border-color:var(--navy-20);color:var(--navy)}
+
+/* ── DO / DONT ───────────────────────── */
+.dodo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.docard{border-radius:16px;padding:24px;border:1.5px solid var(--ltgray);background:#fff}
+.docard.do{border-color:var(--navy);border-width:2px}
+.docard .dh{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.docard.do .dh{color:var(--navy)}
+.docard.dont .dh{color:var(--risk)}
+.docard li{list-style:none;font-size:14px;color:#3a4a5a;padding:8px 0 8px 22px;position:relative;border-bottom:1px solid #f4f6f8}
+.docard li:last-child{border-bottom:none}
+.docard.do li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:900;font-size:13px;top:9px}
+.docard.dont li::before{content:"✕";position:absolute;left:0;color:var(--risk);font-weight:900;font-size:13px;top:9px}
+@media(max-width:640px){.dodo{grid-template-columns:1fr}}
+
+/* ── TABLE (universal) ───────────────── */
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--ltgray);padding:13px 16px;text-align:left;vertical-align:top}
+.tbl th{background:var(--navy);color:#fff;font-weight:700;font-size:13px}
+.tbl tr:nth-child(even) td{background:var(--navy-10)}
+.tbl td b{color:var(--navy)}
+.tbl .yes{color:var(--ok);font-weight:800}
+.tbl .no{color:var(--risk);font-weight:800}
+.tbl .warn{color:var(--warn);font-weight:800}
+/* dark section table — override */
+.bg-navy .tbl th{background:rgba(255,255,255,.12);color:#fff}
+.bg-navy .tbl td{border-color:rgba(255,255,255,.1);color:#fff}
+.bg-navy .tbl tr:nth-child(even) td{background:rgba(255,255,255,.06);color:#fff}
+.bg-navy .tbl tr:nth-child(odd) td{background:rgba(255,255,255,.02);color:#fff}
+.bg-navy .tbl td b{color:var(--yellow)}
+
+/* ── ROLE CARDS ──────────────────────── */
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.rcard{border-radius:18px;padding:26px 22px;border:1.5px solid var(--ltgray);background:#fff;position:relative;overflow:hidden}
+.rcard::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--navy)}
+.rcard.leader::before{background:linear-gradient(90deg,var(--navy),var(--navy-3));height:5px}
+.rcard .badge{font-size:11px;font-weight:800;color:var(--navy);background:var(--navy-10);border-radius:100px;padding:4px 11px;display:inline-block;margin-bottom:13px;letter-spacing:.04em;border:1px solid var(--navy-20)}
+.rcard.leader .badge{background:var(--yellow);color:var(--navy);border-color:var(--yellow-d)}
+.rcard h3{font-size:18px;font-weight:900;color:var(--navy);margin-bottom:4px}
+.rcard .rsub{font-size:13px;color:var(--gray);margin-bottom:14px;line-height:1.5}
+.rcard h4{font-size:11px;font-weight:800;color:var(--navy-50);letter-spacing:.06em;text-transform:uppercase;margin:14px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--ltgray)}
+.rcard ul{list-style:none;padding:0}
+.rcard li{font-size:13.5px;color:#4a5568;padding-left:16px;position:relative;margin-bottom:6px;line-height:1.55}
+.rcard li::before{content:"–";position:absolute;left:0;color:var(--navy-50);font-size:13px;top:0}
+@media(max-width:860px){.rcards{grid-template-columns:1fr}}
+
+/* ── DOMAIN CARDS ────────────────────── */
+.domains{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.dcard{background:#fff;border:1.5px solid var(--ltgray);border-radius:18px;padding:28px 24px;position:relative;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.dcard:hover{border-color:var(--navy);box-shadow:0 4px 24px rgba(13,27,42,.08)}
+.dcard .dnum{position:absolute;top:16px;right:20px;font-size:56px;font-weight:900;color:var(--navy-10);line-height:1;letter-spacing:-.04em}
+.dcard .dtag{font-size:11px;font-weight:800;color:var(--white);background:var(--navy);border-radius:6px;padding:4px 11px;display:inline-block;margin-bottom:12px;letter-spacing:.03em}
+.dcard h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px;position:relative}
+.dcard .dp{font-size:13.5px;color:var(--gray);margin-bottom:14px;line-height:1.6;position:relative}
+.dcard ul{list-style:none;padding:0;position:relative}
+.dcard li{font-size:13.5px;color:#4a5568;padding:7px 0 7px 18px;border-bottom:1px solid #f4f6f8;position:relative;line-height:1.5}
+.dcard li:last-child{border-bottom:none}
+.dcard li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--navy-20)}
+.dcard .dbox{margin-top:14px;padding:11px 15px;background:var(--navy-10);border-left:3px solid var(--navy);border-radius:0 10px 10px 0;font-size:13px;color:var(--navy);font-weight:600;position:relative}
+@media(max-width:720px){.domains{grid-template-columns:1fr}}
+
+/* ── FLOW (사이클) ───────────────────── */
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.flow-col h3{font-size:16px;font-weight:800;color:#fff;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fstep{display:flex;gap:13px;align-items:flex-start;margin-bottom:8px}
+.fnum{width:32px;height:32px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.fbody{font-size:14px;color:rgba(255,255,255,.8);line-height:1.65;padding-top:5px}
+.fbody strong{color:#fff;font-weight:700}
+.farrow{text-align:left;color:var(--yellow);font-size:16px;margin:2px 0 2px 46px;opacity:.5}
+@media(max-width:720px){.flow-grid{grid-template-columns:1fr}}
+
+/* ── PRINCIPLES ──────────────────────── */
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.pcard{background:#fff;border:1.5px solid var(--ltgray);border-radius:18px;padding:26px;position:relative;overflow:hidden;transition:box-shadow .2s}
+.pcard:hover{box-shadow:0 4px 20px rgba(13,27,42,.08)}
+.pcard .pn{position:absolute;top:14px;right:20px;font-size:56px;font-weight:900;color:var(--navy-10);line-height:1;letter-spacing:-.05em}
+.pcard h3{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:10px;position:relative}
+.pcard p{font-size:14px;color:#4a5568;line-height:1.78;position:relative}
+.pcard .q{margin-top:13px;padding:11px 15px;background:var(--yellow-10);border-left:3px solid var(--yellow-d);border-radius:0 9px 9px 0;font-size:13px;color:#7a6b00;font-weight:700;position:relative}
+.pcard.wide{grid-column:1/-1}
+.pcard.key{border-color:var(--navy);background:var(--navy)}
+.pcard.key h3,.pcard.key p{color:#fff;position:relative}
+.pcard.key .pn{color:rgba(255,255,255,.06)}
+.pcard.key .q{background:rgba(250,233,55,.12);border-color:var(--yellow);color:var(--yellow)}
+@media(max-width:700px){.pcards{grid-template-columns:1fr}.pcard.wide{grid-column:1}}
+
+/* ── DECISION TABLE ──────────────────── */
+.subj{font-size:13px;font-weight:800;color:var(--navy)}
+.esc-warn{color:var(--warn);font-weight:700}
+.esc-risk{color:var(--risk);font-weight:700}
+
+/* ── TOOL CARDS ──────────────────────── */
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.tcard{background:#fff;border:1.5px solid var(--ltgray);border-radius:16px;padding:22px;overflow:hidden;position:relative;transition:border-color .2s,box-shadow .2s}
+.tcard:hover{border-color:var(--navy);box-shadow:0 4px 16px rgba(13,27,42,.07)}
+.tcard::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--navy)}
+.tcard.product-card::after{background:var(--yellow)}
+.tcard.product-card{border-color:var(--yellow-d);background:var(--yellow-10)}
+.tcard .tn{font-size:10.5px;font-weight:800;color:var(--navy-50);letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.tcard.product-card .tn{color:var(--yellow-d)}
+.tcard h3{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:11px}
+.tcard .tr{display:flex;gap:8px;margin-bottom:6px;font-size:13px;align-items:flex-start}
+.tcard .tl{flex-shrink:0;font-size:10.5px;font-weight:800;color:var(--navy);background:var(--navy-10);padding:3px 8px;border-radius:4px;margin-top:1px;white-space:nowrap}
+.tcard.product-card .tl{background:var(--yellow);color:var(--navy);border:1px solid var(--yellow-d)}
+.tcard .tl.ban{color:var(--risk);background:#fef0ef}
+.tcard .tv{color:#4a5568;line-height:1.5}
+.tcard a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.tcards{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.tcards{grid-template-columns:1fr}}
+
+/* ── KPI CARDS ───────────────────────── */
+.krows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.kcard{background:#fff;border:1.5px solid var(--ltgray);border-radius:16px;padding:24px;overflow:hidden;position:relative}
+.kcard::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--navy)}
+.kcard .klv{font-size:11px;font-weight:800;color:var(--navy);background:var(--navy-10);border-radius:100px;padding:4px 12px;display:inline-block;margin-bottom:14px;letter-spacing:.03em;border:1px solid var(--navy-20)}
+.kcard h3{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.kcard .ki{font-size:13.5px;color:#4a5568;padding:9px 13px;border-radius:9px;background:var(--navy-10);margin-bottom:6px;line-height:1.5;border:1px solid var(--navy-20)}
+.kcard .ki b{color:var(--navy);display:block;font-size:11.5px;font-weight:800;margin-bottom:2px}
+@media(max-width:760px){.krows{grid-template-columns:1fr}}
+
+/* ── FAQ ─────────────────────────────── */
+.faqs{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.fcard{background:#fff;border:1.5px solid var(--ltgray);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.fcard .fq{padding:18px 22px;display:flex;align-items:flex-start;gap:13px;cursor:pointer;user-select:none}
+.fcard .fi{width:30px;height:30px;border-radius:8px;background:var(--navy);color:var(--yellow);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.fcard .ft{font-size:15px;font-weight:700;color:var(--navy);flex:1;line-height:1.5}
+.fcard .fa-ic{font-size:12px;color:var(--gray);flex-shrink:0;transition:transform .2s;margin-top:5px}
+.fcard .fa{padding:0 22px 18px 65px;font-size:14.5px;color:#4a5568;line-height:1.8;display:none}
+.fcard.open .fa{display:block}
+.fcard.open .fa-ic{transform:rotate(180deg)}
+.fcard.open{border-color:var(--navy)}
+.fcard.open .fq{background:var(--navy-10)}
+.fa .hl{background:var(--yellow-10);border-bottom:2px solid var(--yellow-d);padding:1px 3px;font-weight:700;color:var(--navy);display:inline}
+
+/* ── PRODUCT SECTION ─────────────────── */
+.product-wrap{background:var(--navy);border-radius:22px;padding:40px;position:relative;overflow:hidden;margin-top:36px}
+.product-wrap::before{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border:2px solid rgba(250,233,55,.1);border-radius:50%}
+.product-wrap::after{content:"";position:absolute;right:40px;top:40px;width:100px;height:100px;background:rgba(250,233,55,.05);border-radius:50%}
+.prod-inner{position:relative;z-index:1}
+.prod-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:flex-start}
+.prod-badge{font-size:11px;font-weight:800;letter-spacing:.08em;color:rgba(250,233,55,.7);text-transform:uppercase;margin-bottom:10px}
+.prod-title{font-size:clamp(22px,3.5vw,32px);font-weight:900;color:#fff;margin-bottom:8px;letter-spacing:-.025em}
+.prod-desc{font-size:15px;color:rgba(255,255,255,.6);line-height:1.75;max-width:540px;margin-bottom:20px}
+.prod-desc strong{color:var(--yellow);font-weight:700}
+.prod-chips{display:flex;gap:9px;flex-wrap:wrap}
+.prod-chip{padding:7px 14px;border-radius:100px;font-size:13px;font-weight:700}
+.prod-chip.c1{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8)}
+.prod-chip.c2{background:var(--yellow);color:var(--navy);border:none}
+.prod-chip.c3{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+.prod-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--navy);font-size:14px;font-weight:800;padding:13px 22px;border-radius:11px;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.prod-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(250,233,55,.3)}
+.prod-signals{margin-top:28px;border-top:1px solid rgba(255,255,255,.1);padding-top:24px}
+.prod-signals .sl{font-size:11px;font-weight:800;color:rgba(250,233,55,.6);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.sig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.sig-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:11px 14px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.sig-item .sn{color:var(--yellow);font-weight:800;margin-right:8px;font-size:12px}
+.prod-meta{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.prod-meta .pm-l{font-size:11px;font-weight:800;color:rgba(250,233,55,.6);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.prod-meta .pm-v{font-size:14px;color:rgba(255,255,255,.8);font-weight:600}
+.prod-meta .pm-d{border-left:1px solid rgba(255,255,255,.08)}
+@media(max-width:680px){.prod-head{grid-template-columns:1fr}.prod-btn{width:100%;justify-content:center}.prod-meta{grid-template-columns:1fr;gap:14px}.prod-meta .pm-d{border-left:none;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}}
+
+/* ── REVEAL ──────────────────────────── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── FOOTER ──────────────────────────── */
+footer{padding:52px 24px;background:var(--navy);color:rgba(255,255,255,.4);text-align:center;font-size:13px;line-height:2.2}
+footer strong{color:rgba(255,255,255,.85)}
+footer a{color:rgba(250,233,55,.7);text-decoration:none;font-weight:600}
+footer a:hover{color:var(--yellow)}
+footer .divider{display:inline-block;margin:0 10px;opacity:.2}
+
+/* ── MOBILE (≤ 640px) ──────────────────── */
+@media(max-width:640px){
+  /* nav: horizontal scroll */
+  .nav .in{padding:0 16px;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav .in::-webkit-scrollbar{display:none}
+  .nav .brand{flex-shrink:0;margin-right:12px;font-size:13px}
+  .nav a.lk{padding:5px 9px;font-size:11px;flex-shrink:0}
+  .nav a.lk.hot{display:inline-flex}
+
+  /* section spacing */
+  section{padding:56px 18px}
+  .hero{padding:80px 18px 60px}
+
+  /* hero */
+  .hero .chips{gap:7px}
+  .hero .chip{font-size:12px;padding:7px 13px}
+
+  /* kicker */
+  .kicker{font-size:10.5px}
+
+  /* org */
+  .orow{gap:9px}
+  .ob{min-width:100px;padding:11px 16px;font-size:13px}
+  .ob.main{font-size:13px}
+  .ob.sub{font-size:12px;padding:9px 13px;min-width:90px}
+
+  /* do/dont */
+  .dodo{grid-template-columns:1fr}
+
+  /* role cards */
+  .rcards{grid-template-columns:1fr}
+
+  /* domain cards */
+  .domains{grid-template-columns:1fr}
+
+  /* flow */
+  .flow-grid{grid-template-columns:1fr;gap:36px}
+  .flow-col h3{font-size:15px}
+
+  /* principles */
+  .pcards{grid-template-columns:1fr}
+  .pcard.wide{grid-column:1}
+  .pcard .pn{font-size:40px}
+
+  /* tool cards */
+  .tcards{grid-template-columns:1fr}
+
+  /* kpi */
+  .krows{grid-template-columns:1fr}
+
+  /* faq */
+  .fcard .fa{padding:0 18px 16px 18px}
+  .fcard .fq{padding:15px 18px}
+  .fcard .ft{font-size:14px}
+
+  /* product */
+  .product-wrap{padding:28px 20px;border-radius:16px}
+  .prod-title{font-size:22px}
+  .prod-desc{font-size:14px}
+  .sig-grid{grid-template-columns:1fr 1fr}
+  .prod-btn{width:100%;justify-content:center;margin-top:16px}
+
+  /* compare */
+  .cmp{grid-template-columns:1fr}
+
+  /* footer */
+  footer{padding:40px 18px}
+  footer .divider{display:block;margin:0;opacity:0;height:6px}
+}
+
+/* ── TABLE SCROLL WRAPPER ──────────────── */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:22px;border-radius:12px;border:1px solid var(--ltgray)}
+.tbl-wrap .tbl{margin-top:0;border:none}
+.tbl-wrap .tbl th:first-child{border-top-left-radius:11px}
+.tbl-wrap .tbl th:last-child{border-top-right-radius:11px}
+.bg-navy .tbl-wrap{border-color:rgba(255,255,255,.1)}
+@media(max-width:640px){
+  .tbl-wrap{border-radius:8px}
+  .tbl th,.tbl td{padding:10px 13px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="in">
+    <a class="brand" href="#top"><em>MEDI&MEDI</em>전략기획팀</a>
+    <a class="lk" href="#position">포지셔닝</a>
+    <a class="lk" href="#roles">역할</a>
+    <a class="lk" href="#domains">업무영역</a>
+    <a class="lk" href="#flow">사이클</a>
+    <a class="lk" href="#principles">원칙</a>
+    <a class="lk" href="#decision">의사결정</a>
+    <a class="lk" href="#tools">도구</a>
+    <a class="lk" href="#kpi">KPI</a>
+    <a class="lk" href="#faq">FAQ</a>
+    <a class="lk hot" href="#product">▶ 현재상품</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="d1"></div><div class="d2"></div><div class="d3"></div>
+  <div class="wrap">
+    <div class="ey">Strategic Planning Team · Operations Guide v2</div>
+    <h1>다음 판을<span class="a">설계하는 팀</span></h1>
+    <p class="sub">전략을 짜고, AI로 만들고, 전사에 퍼뜨린다.<br>콘텐츠를 만드는 팀이 아니라, 판을 바꾸는 팀.</p>
+    <p class="meta">MEDI&MEDI · 전략기획팀 · 2026년 6월 · v2</p>
+    <div class="chips">
+      <span class="chip hl">전사 전략 수립</span>
+      <span class="chip">바이브코딩</span>
+      <span class="chip">인사이트 수집</span>
+      <span class="chip">전사 AI 교육</span>
+      <span class="chip">비효율 개선</span>
+      <span class="chip">사업아이템 개발</span>
+    </div>
+  </div>
+</section>
+
+<!-- 0. 목적 -->
+<section id="purpose" class="bg-light">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">0</span>이 문서의 목적</div>
+    <h2 class="t reveal">신입사원 가이드와 무엇이 다른가</h2>
+    <p class="lead reveal">신입사원 가이드가 "첫 달의 지도"라면, 이 문서는 <b>팀의 설계도</b>다.</p>
+    <div class="cmp reveal">
+      <div class="cmp-card">
+        <div class="ct">Onboarding</div>
+        <h3>전략기획팀 신입사원 가이드</h3>
+        <div class="cd">입사 직후, 첫 달에 무엇을 해야 하는가.<br>도구 설치·계정 설정·온보딩 체크리스트 중심.</div>
+        <span class="tag">대상: 입사 직후</span>
+      </div>
+      <div class="cmp-card active">
+        <div class="ct">Operations · 이 문서</div>
+        <h3>전략기획팀 운영 가이드</h3>
+        <div class="cd">팀이 어떻게 구조화되고, 어떻게 일하는가.<br>역할·프로세스·의사결정·협업 기준 중심.</div>
+        <span class="tag">대상: 팀 전원 상시</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. 포지셔닝 -->
+<section id="position">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">1</span>팀 미션과 전사 포지셔닝</div>
+    <h2 class="t reveal">우리가 정의한 시장의 1위가 된다</h2>
+    <p class="lead reveal"><b>메디앤메디가 "우리가 정의한 시장의 1위"가 되도록 — 전략·기술·교육으로 뒷받침한다.</b><br>다른 팀이 실행에 집중할 때, 전략기획팀은 다음 판을 설계한다.</p>
+
+    <div class="org reveal" style="margin-top:36px">
+      <div class="ob top">경영진</div>
+      <div class="ol"></div>
+      <div class="ob main">전략기획팀<div class="ss">전략 설계 · 기술 개발 · AI 교육 · 사업 발굴</div></div>
+      <div class="ol"></div>
+      <div style="font-size:11px;font-weight:700;color:var(--navy-50);letter-spacing:.04em;margin-bottom:6px;text-align:center">방향 제시 + 도구·시스템 제공</div>
+      <div class="orow">
+        <div class="osub"><div class="ob sub">영업팀</div></div>
+        <div class="osub"><div class="ob sub">마케팅팀</div></div>
+        <div class="osub"><div class="ob sub">제작팀</div></div>
+        <div class="osub"><div class="ob sub">운영팀</div></div>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:52px;font-size:18px;color:var(--navy);font-weight:800;margin-bottom:18px">하는 일 / 하지 않는 일</h3>
+    <div class="dodo reveal">
+      <div class="docard do">
+        <div class="dh">✓ 전략기획팀이 하는 일</div>
+        <ul>
+          <li>전사 전략 수립 및 경영진 보고</li>
+          <li>인사이트 수집 및 시장·기술 분석</li>
+          <li>AI 기반 사내 도구 개발 (바이브코딩)</li>
+          <li>전사 AI 교육 설계 및 운영</li>
+          <li>전사 비효율 발굴 및 개선</li>
+          <li>신규 사업아이템 발굴 및 검증</li>
+          <li>신규 상품 프로토타입 개발</li>
+        </ul>
+      </div>
+      <div class="docard dont">
+        <div class="dh">✕ 전략기획팀이 하지 않는 일</div>
+        <ul>
+          <li>콘텐츠 직접 제작 (영상·사진·블로그)</li>
+          <li>영상 디렉팅 및 편집 검수</li>
+          <li>거래처 월간 리포트 작성</li>
+          <li>제작팀·운영팀 업무 지원</li>
+          <li>클라이언트 직접 커뮤니케이션</li>
+          <li>채널 업로드·운영 일정 관리</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 역할 -->
+<section id="roles" class="bg-light">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">2</span>역할 정의</div>
+    <h2 class="t reveal">팀 안에서 각자의 자리</h2>
+    <p class="lead reveal">소규모 팀에서 역할을 겸할 수 있다. 역할이 섞여도 <b>책임은 분리</b>한다.</p>
+    <div class="rcards">
+      <div class="rcard leader reveal">
+        <div class="badge">팀장 ROLE</div>
+        <h3>전략형 프로듀서</h3>
+        <div class="rsub">전략을 설계하고, AI로 구현하며, 팀의 방향을 결정한다</div>
+        <h4>핵심 책임</h4>
+        <ul>
+          <li>전사 전략 방향 수립 및 경영진 보고</li>
+          <li>바이브코딩 총괄 (도구·상품 개발 방향)</li>
+          <li>전사 AI 교육 커리큘럼 설계</li>
+          <li>사업아이템 발굴 및 검증 총괄</li>
+          <li>팀 업무 우선순위 결정</li>
+        </ul>
+        <h4>권한</h4>
+        <ul>
+          <li>전사 프로세스 개선 제안 (경영진 직접 보고)</li>
+          <li>사내 도구 개발 방향 최종 결정</li>
+        </ul>
+      </div>
+      <div class="rcard reveal">
+        <div class="badge">팀원 ROLE A</div>
+        <h3>인사이트 &amp; 기획</h3>
+        <div class="rsub">정보를 전략으로 바꾸는 역할</div>
+        <h4>핵심 책임</h4>
+        <ul>
+          <li>시장·고객·경쟁사 인사이트 수집 및 정리</li>
+          <li>전략 문서화 (기획안, 보고서, 검증 프레임)</li>
+          <li>사업아이템 사전 조사 및 데이터 검증</li>
+          <li>전사 비효율 현황 조사 및 개선 아이디어 정리</li>
+        </ul>
+        <h4>기준</h4>
+        <ul>
+          <li>인사이트 수집 후 Obsidian Vault 즉시 정리</li>
+          <li>전략 문서 팀장 검토 전 완성도 <b>80% 이상</b></li>
+        </ul>
+      </div>
+      <div class="rcard reveal">
+        <div class="badge">팀원 ROLE B</div>
+        <h3>개발 &amp; 자동화</h3>
+        <div class="rsub">전략을 코드로, 아이디어를 도구로 만드는 역할</div>
+        <h4>핵심 책임</h4>
+        <ul>
+          <li>바이브코딩으로 사내 도구 개발·유지보수</li>
+          <li>전사 업무 자동화 구현</li>
+          <li>AI 교육 실습 자료 및 프롬프트 템플릿 제작</li>
+          <li>사업아이템 프로토타입 개발</li>
+        </ul>
+        <h4>기준</h4>
+        <ul>
+          <li>개발 산출물 README + 사용 가이드 함께 제공</li>
+          <li>프로토타입 <b>2주 이내</b> 초기 버전 가동 목표</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 업무 영역 -->
+<section id="domains">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">3</span>6가지 핵심 업무 영역</div>
+    <h2 class="t reveal">전략기획팀이 실제로 하는 일</h2>
+    <p class="lead reveal">각 영역은 독립적이지 않다. 인사이트가 전략이 되고, 전략이 바이브코딩으로 구현되고, 교육으로 전사에 퍼진다.</p>
+    <div class="domains">
+      <div class="dcard reveal">
+        <div class="dnum">01</div>
+        <div class="dtag">인사이트 수집</div>
+        <h3>시장을 먼저 읽는다</h3>
+        <div class="dp">전략 수립의 근거가 되는 시장·고객·기술 정보를 체계적으로 쌓는다.</div>
+        <ul>
+          <li>치과 마케팅 시장 트렌드 (플랫폼 변화, 알고리즘)</li>
+          <li>경쟁사 전략 변화 (타 에이전시 동향)</li>
+          <li>AI·기술 트렌드 (바이브코딩, 에이전트, MCP)</li>
+          <li>고객사 데이터 패턴 분석</li>
+        </ul>
+        <div class="dbox">월 1회 팀장 보고 — 인사이트 → 전략 연결 여부 검토</div>
+      </div>
+      <div class="dcard reveal">
+        <div class="dnum">02</div>
+        <div class="dtag">바이브코딩</div>
+        <h3>AI로 빠르게 만든다</h3>
+        <div class="dp">전략적으로 필요한 도구와 상품을 AI 코딩으로 빠르게 만든다.</div>
+        <ul>
+          <li>사내 업무 도구 (거래처DB, 마케터도우미 등)</li>
+          <li>신규 사업아이템 프로토타입</li>
+          <li>데이터 분석·시각화 도구</li>
+          <li>자동화 스크립트 (반복 업무 제거)</li>
+        </ul>
+        <div class="dbox">아이디어 → 프로토타입 → 검증 → 개선. 2주 안에 쓸 수 있는 버전 먼저.</div>
+      </div>
+      <div class="dcard reveal">
+        <div class="dnum">03</div>
+        <div class="dtag">전사 AI 교육</div>
+        <h3>팀 전체가 AI를 쓴다</h3>
+        <div class="dp">팀 전체가 AI를 일상 도구로 쓸 수 있게 역량을 높인다.</div>
+        <ul>
+          <li>정기 교육 (월 1회 or 분기 집중)</li>
+          <li>각 팀 업무별 커스터마이즈 프롬프팅</li>
+          <li>AI 도구 실전 활용 (Claude, ChatGPT, Perplexity)</li>
+          <li>바이브코딩 기초 — 코드 몰라도 도구 만들기</li>
+        </ul>
+        <div class="dbox">프롬프트 템플릿 라이브러리 공유 → 전사 표준화</div>
+      </div>
+      <div class="dcard reveal">
+        <div class="dnum">04</div>
+        <div class="dtag">전사 비효율 개선</div>
+        <h3>반복 업무를 제거한다</h3>
+        <div class="dp">반복되는 수작업, 병목, 중복 업무를 발굴하고 제거한다.</div>
+        <ul>
+          <li>각 팀 인터뷰 ("가장 시간 낭비되는 업무?")</li>
+          <li>반복 요청·민원 패턴 분석</li>
+          <li>개선안 설계 → 바이브코딩 구현</li>
+          <li>개선 전/후 시간 절감량 측정</li>
+        </ul>
+        <div class="dbox">발굴 → 분석 → 설계 → 구현(바이브코딩) → 측정</div>
+      </div>
+      <div class="dcard reveal">
+        <div class="dnum">05</div>
+        <div class="dtag">사업아이템 개발</div>
+        <h3>다음 먹거리를 만든다</h3>
+        <div class="dp">메디앤메디의 다음 사업 기회를 앞서 탐색하고 검증한다.</div>
+        <ul>
+          <li>시장이 존재하는가 (수요 검증)</li>
+          <li>우리가 남들보다 잘할 수 있는가 (경쟁 우위)</li>
+          <li>바이브코딩으로 빠르게 만들 수 있는가 (실행 가능성)</li>
+          <li>아이디어 → 프로토타입 → 파일럿 → 사업화</li>
+        </ul>
+        <div class="dbox">경영진 승인 후 본격화. 검증 단계는 팀장 판단.</div>
+      </div>
+      <div class="dcard reveal">
+        <div class="dnum">06</div>
+        <div class="dtag">전사 전략 수립</div>
+        <h3>연간 방향을 설계한다</h3>
+        <div class="dp">연간·분기 단위로 메디앤메디의 방향을 설계하고 경영진에 보고한다.</div>
+        <ul>
+          <li>연간 전략: 12월 수립 → 1월 경영진 보고</li>
+          <li>분기 리뷰: 분기 말 성과 측정 + 방향 수정</li>
+          <li>연간 사업 계획서</li>
+          <li>경영진 의사결정 지원 자료</li>
+        </ul>
+        <div class="dbox">전략기획팀은 경영진 옆에서 방향을 만드는 팀이다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 사이클 -->
+<section id="flow" class="bg-navy">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">4</span>업무 사이클</div>
+    <h2 class="t reveal">연간 리듬과 프로젝트 흐름</h2>
+    <p class="lead reveal">전략기획팀은 분기 단위로 숨을 쉰다. 프로젝트는 빠른 사이클로 돌린다.</p>
+    <div class="flow-grid">
+      <div class="flow-col reveal">
+        <h3>프로젝트 단위 흐름</h3>
+        <div class="fstep"><div class="fnum">1</div><div class="fbody"><strong>발굴</strong> — 문제·기회 정의</div></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fnum">2</div><div class="fbody"><strong>설계</strong> — 전략·방향 수립 (팀장 결정)</div></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fnum">3</div><div class="fbody"><strong>실행</strong> — 바이브코딩 or 교육 or 프로세스 개선</div></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fnum">4</div><div class="fbody"><strong>측정</strong> — 결과 수치화</div></div>
+        <div class="farrow">↓</div>
+        <div class="fstep"><div class="fnum">5</div><div class="fbody"><strong>확산</strong> — 전사 공유 or 사업화</div></div>
+      </div>
+      <div class="flow-col reveal">
+        <h3>연간 사이클</h3>
+        <div class="tbl-wrap">
+        <table class="tbl" style="margin-top:0">
+          <thead><tr><th>시기</th><th>주요 업무</th></tr></thead>
+          <tbody>
+            <tr><td><b>1분기</b></td><td>연간 전략 실행 시작<br>바이브코딩 신규 도구 개발</td></tr>
+            <tr><td><b>2분기</b></td><td>전사 비효율 개선 집중<br>AI 교육 정기 실시</td></tr>
+            <tr><td><b>3분기</b></td><td>사업아이템 검증<br>하반기 전략 리뷰</td></tr>
+            <tr><td><b>4분기</b></td><td>연간 성과 분석<br>다음 해 전략 수립</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 원칙 (순서 변경: 원칙 먼저) -->
+<section id="principles" class="bg-light">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">5</span>팀 원칙 5가지</div>
+    <h2 class="t reveal">판단이 흔들릴 때 돌아오는 기준</h2>
+    <p class="lead reveal">회의에서, 코드를 짤 때, 보고서를 쓸 때 — 이 원칙들이 판단의 기준이 된다.</p>
+    <div class="pcards">
+      <div class="pcard reveal">
+        <div class="pn">01</div>
+        <h3>전략은 숫자로 끝난다</h3>
+        <p>"방향이 좋다"는 충분하지 않다. 전략이 실행되면 어떤 숫자가 바뀌는가를 항상 정의한다.</p>
+        <div class="q">전략 → 실행 → 측정 가능한 결과. 이 사이클이 완성되어야 전략이다.</div>
+      </div>
+      <div class="pcard reveal">
+        <div class="pn">02</div>
+        <h3>빠른 실패가 느린 완성보다 낫다</h3>
+        <p>2주 안에 돌아가는 버전이 3개월 완성본보다 가치 있다. 완벽한 계획을 세우는 시간에 프로토타입을 만들어 검증한다.</p>
+        <div class="q">Vibe Coding — 생각하지 말고 일단 만들어봐라.</div>
+      </div>
+      <div class="pcard reveal">
+        <div class="pn">03</div>
+        <h3>시스템이 사람을 대신한다</h3>
+        <p>반복되는 일은 자동화한다. 개인의 기억이나 습관이 아닌 시스템이 작동하도록 만든다. 좋은 업무 방식은 즉시 도구로 만든다.</p>
+        <div class="q">개인 능력이 아니라 팀 자산을 쌓는다.</div>
+      </div>
+      <div class="pcard key reveal">
+        <div class="pn">04</div>
+        <h3>AI는 도구, 판단은 사람</h3>
+        <p>AI 코딩·AI 분석을 적극 활용하되, 최종 전략 판단은 사람이 한다. AI가 만든 것은 검증 없이 내보내지 않는다.</p>
+        <div class="q">속도는 AI에게, 책임은 팀에게.</div>
+      </div>
+      <div class="pcard wide reveal">
+        <div class="pn">05</div>
+        <h3>우리 업무는 전사에 영향을 준다</h3>
+        <p>전략기획팀의 결정은 다른 팀 전체에 영향을 미친다. 빠른 실행만큼 <b>영향도 측정과 소통</b>이 중요하다. 변화를 만들었으면 전사에 알리고 피드백을 받는다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 의사결정 (순서 변경: 원칙 다음) -->
+<section id="decision">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">6</span>의사결정 기준</div>
+    <h2 class="t reveal">누가, 무엇을, 어떤 기준으로 결정하는가</h2>
+    <p class="lead reveal">원칙을 바탕으로, 실제 결정은 이 기준으로 내린다. 주체와 기준이 명확해야 팀의 속도가 산다.</p>
+    <div class="tbl-wrap reveal">
+    <table class="tbl">
+      <thead>
+        <tr><th style="min-width:120px">결정 유형</th><th style="min-width:120px">결정 주체</th><th style="min-width:160px">기준</th><th style="min-width:140px">에스컬레이션</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>전사 전략 방향</b></td><td><span class="subj">팀장 + 경영진</span></td><td>사업 영향도 high</td><td><span class="esc-risk">경영진 보고 필수</span></td></tr>
+        <tr><td><b>사내 도구 개발 착수</b></td><td><span class="subj">팀장</span></td><td>ROI 추정 + 팀 리소스 확인</td><td>—</td></tr>
+        <tr><td><b>사업아이템 검증 진행</b></td><td><span class="subj">팀장</span></td><td>시장 존재 + 실행 가능성 확인</td><td><span class="esc-warn">본격화 전 경영진 승인</span></td></tr>
+        <tr><td><b>전사 AI 교육 일정</b></td><td><span class="subj">팀장</span></td><td>대상 팀장 동의</td><td>—</td></tr>
+        <tr><td><b>비효율 개선 구현</b></td><td><span class="subj">개발 담당</span></td><td>팀장 방향 승인 후</td><td>—</td></tr>
+        <tr><td><b>외부 도구·서비스 도입</b></td><td><span class="subj">팀장</span></td><td>비용 + 보안 검토</td><td><span class="esc-warn">비용 초과 시 경영진</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 도구 -->
+<section id="tools" class="bg-light">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">7</span>도구 스택</div>
+    <h2 class="t reveal">우리가 쓰는 도구, 우리가 만드는 도구</h2>
+    <p class="lead reveal">전략기획팀은 도구를 쓰는 팀이기도 하고, <b>도구를 만드는 팀</b>이기도 하다.</p>
+    <div class="tcards">
+      <div class="tcard product-card reveal">
+        <div class="tn">★ 직접 개발한 상품</div>
+        <h3>GEO 진단 서비스</h3>
+        <div class="tr"><span class="tl">링크</span><span class="tv"><a href="https://dental-geo-score.vercel.app" target="_blank">dental-geo-score.vercel.app</a></span></div>
+        <div class="tr"><span class="tl">용도</span><span class="tv">AI 검색엔진 최적화 진단 — 7신호 자동 분석</span></div>
+        <div class="tr"><span class="tl">역할</span><span class="tv">팀이 설계·개발·운영하는 바이브코딩 산출물</span></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tn">Core Dev</div>
+        <h3>Claude Code</h3>
+        <div class="tr"><span class="tl">용도</span><span class="tv">바이브코딩 — 사내 도구·상품 개발</span></div>
+        <div class="tr"><span class="tl">원칙</span><span class="tv">AI 초안 → 사람 검증 → 배포</span></div>
+        <div class="tr"><span class="tl ban">금지</span><span class="tv">검증 없이 프로덕션 배포</span></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tn">Knowledge</div>
+        <h3>Obsidian Vault</h3>
+        <div class="tr"><span class="tl">용도</span><span class="tv">인사이트 정리, 전략 문서, 온톨로지 정본</span></div>
+        <div class="tr"><span class="tl">원칙</span><span class="tv">Notion 단가와 불일치 시 <b>Vault 우선</b></span></div>
+        <div class="tr"><span class="tl ban">금지</span><span class="tv">팀장 외 단가·상품 정보 수정</span></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tn">Workspace</div>
+        <h3>Notion</h3>
+        <div class="tr"><span class="tl">용도</span><span class="tv">일상 업무·프로젝트 관리</span></div>
+        <div class="tr"><span class="tl ban">금지</span><span class="tv">Vault 확인 없이 단가 기재</span></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tn">CRM Data</div>
+        <h3>거래처DB</h3>
+        <div class="tr"><span class="tl">용도</span><span class="tv">전략 분석용 데이터 조회</span></div>
+        <div class="tr"><span class="tl ban">금지</span><span class="tv">수기 수정 금지 — DB 경유 필수</span></div>
+      </div>
+      <div class="tcard reveal">
+        <div class="tn">Chrome Ext</div>
+        <h3>마케터도우미</h3>
+        <div class="tr"><span class="tl">용도</span><span class="tv">현장 업무 자동화 도구</span></div>
+        <div class="tr"><span class="tl">역할</span><span class="tv">팀이 만든 도구 — 팀이 유지보수</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. KPI -->
+<section id="kpi">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">8</span>성과 기준 · KPI</div>
+    <h2 class="t reveal">전략기획팀을 어떻게 측정하는가</h2>
+    <p class="lead reveal">"열심히 했습니다"가 아니라 <b>이 숫자가 바뀌었습니다, 이유는 이것입니다</b>가 보고 기준이다.</p>
+    <div class="krows">
+      <div class="kcard reveal">
+        <div class="klv">팀 레벨</div>
+        <h3>전사 영향 지표</h3>
+        <div class="ki"><b>전사 AI 활용률</b>월 사용 팀 수 / 전체 팀 수</div>
+        <div class="ki"><b>바이브코딩 산출물</b>분기 개발 도구·기능 수</div>
+        <div class="ki"><b>비효율 개선 절감</b>월 절감 시간(h)</div>
+        <div class="ki"><b>사업아이템 파일럿</b>분기 아이디어→파일럿 도달 수</div>
+      </div>
+      <div class="kcard reveal">
+        <div class="klv">인사이트 담당</div>
+        <h3>기획 성과 기준</h3>
+        <div class="ki"><b>인사이트 정리</b>월 Vault 수집 건수</div>
+        <div class="ki"><b>전략 문서 완성도</b>팀장 피드백 2회 이하</div>
+        <div class="ki"><b>검증 프레임</b>사업아이템 검증 문서 적기 제출</div>
+      </div>
+      <div class="kcard reveal">
+        <div class="klv">개발 담당</div>
+        <h3>개발 성과 기준</h3>
+        <div class="ki"><b>도구 가동률</b>운영 중 도구 정상 가동 비율</div>
+        <div class="ki"><b>버그 대응</b>신고 후 24h 이내 수정</div>
+        <div class="ki"><b>문서화</b>배포 도구 README 완비율 100%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section id="faq" class="bg-light">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">9</span>자주 묻는 질문</div>
+    <h2 class="t reveal">실전에서 마주치는 상황들</h2>
+    <div class="faqs reveal">
+      <div class="fcard open">
+        <div class="fq" onclick="toggle(this)">
+          <div class="fi">Q</div>
+          <div class="ft">다른 팀에서 "전략기획팀이 이것도 해줘"라는 요청이 오면?</div>
+          <div class="fa-ic">▼</div>
+        </div>
+        <div class="fa">업무 범위를 명확히 한다. 콘텐츠 제작·영상 디렉팅·리포트 작성은 전략기획팀 업무가 아니다. 단, <span class="hl">해당 팀이 쓸 수 있는 도구나 프로세스 개선이 필요하다면 바이브코딩으로 지원할 수 있는지 검토한다.</span></div>
+      </div>
+      <div class="fcard">
+        <div class="fq" onclick="toggle(this)">
+          <div class="fi">Q</div>
+          <div class="ft">바이브코딩으로 만든 도구가 오작동하면 누가 책임지는가?</div>
+          <div class="fa-ic">▼</div>
+        </div>
+        <div class="fa">도구를 만든 팀(전략기획팀 개발 담당)이 책임지고 수정한다. <span class="hl">운영 중인 도구는 월 1회 점검 필수.</span> 오류 발견 시 즉시 개발 담당에게 신고.</div>
+      </div>
+      <div class="fcard">
+        <div class="fq" onclick="toggle(this)">
+          <div class="fi">Q</div>
+          <div class="ft">사업아이템 아이디어는 누구나 낼 수 있는가?</div>
+          <div class="fa-ic">▼</div>
+        </div>
+        <div class="fa">팀원 누구나 발굴하고 제안할 수 있다. 단, 검증 및 진행 여부는 팀장이 결정한다. 제안할 때는 <span class="hl">① 시장이 있는가 &nbsp;② 우리가 잘할 수 있는가 &nbsp;③ 빠르게 만들 수 있는가</span> 세 가지를 미리 생각해서 가져온다.</div>
+      </div>
+      <div class="fcard">
+        <div class="fq" onclick="toggle(this)">
+          <div class="fi">Q</div>
+          <div class="ft">전사 AI 교육을 거부하는 팀원이 있으면?</div>
+          <div class="fa-ic">▼</div>
+        </div>
+        <div class="fa">강제는 없다. <span class="hl">먼저 쓰는 사람이 생산성으로 증명하는 게 가장 빠른 설득이다.</span></div>
+      </div>
+      <div class="fcard">
+        <div class="fq" onclick="toggle(this)">
+          <div class="fi">Q</div>
+          <div class="ft">경쟁사가 우리보다 앞선 도구나 서비스를 출시하면?</div>
+          <div class="fa-ic">▼</div>
+        </div>
+        <div class="fa">즉시 인사이트로 수집하고 팀장에게 보고한다. <span class="hl">따라가는 전략보다 우리만의 강점 영역에서 먼저 치고 나가는 방향을 검토한다.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. 현재 상품 -->
+<section id="product" style="padding:80px 24px">
+  <div class="wrap">
+    <div class="kicker reveal"><span class="n">10</span>현재 진행 중인 사업아이템</div>
+    <h2 class="t reveal">팀이 직접 만들고 운영하는 상품</h2>
+    <p class="lead reveal">바이브코딩으로 탄생한 실제 서비스. 전략기획팀이 설계하고 개발하고 운영한다.</p>
+    <div class="product-wrap reveal">
+      <div class="prod-inner">
+        <div class="prod-head">
+          <div>
+            <div class="prod-badge">Vibe-coded Product · Beta · 운영 중</div>
+            <div class="prod-title">MEDINMEDI GEO 진단</div>
+            <div class="prod-desc">
+              ChatGPT · Perplexity · Gemini 같은 <strong>생성형 AI 검색엔진</strong>에서 지역 비즈니스가 얼마나 잘 추천되는지를 진단하는 서비스.<br>
+              SEO 다음 시대, <strong>GEO (Generative Engine Optimization)</strong>를 선점하는 포지셔닝.
+            </div>
+            <div class="prod-chips">
+              <span class="prod-chip c2">GEO 진단 무료</span>
+              <span class="prod-chip c1">AI 실측 — 이메일 신청</span>
+              <span class="prod-chip c3">유료화 모델 검토 중</span>
+            </div>
+          </div>
+          <a class="prod-btn" href="https://dental-geo-score.vercel.app" target="_blank">서비스 바로가기 →</a>
+        </div>
+        <div class="prod-signals">
+          <div class="sl">7가지 측정 신호</div>
+          <div class="sig-grid">
+            <div class="sig-item"><span class="sn">01</span>AI 크롤러 허용</div>
+            <div class="sig-item"><span class="sn">02</span>구조화 데이터 (JSON-LD)</div>
+            <div class="sig-item"><span class="sn">03</span>전문성·자격 가독성</div>
+            <div class="sig-item"><span class="sn">04</span>콘텐츠 신선도</div>
+            <div class="sig-item"><span class="sn">05</span>Answer-first 구조</div>
+            <div class="sig-item"><span class="sn">06</span>모바일 접근성</div>
+            <div class="sig-item"><span class="sn">07</span>렌더링 가능성</div>
+          </div>
+        </div>
+        <div class="prod-meta">
+          <div><div class="pm-l">개발 방식</div><div class="pm-v">바이브코딩 (Claude Code)</div></div>
+          <div class="pm-d"><div class="pm-l">타겟</div><div class="pm-v">치과·의료·지역기반 업종</div></div>
+          <div class="pm-d"><div class="pm-l">현재 단계</div><div class="pm-v">베타 운영 · 유료화 검토</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:10px;letter-spacing:-.02em">MEDI&MEDI 전략기획팀 운영 가이드</div>
+  <div>v2 · 2026년 6월 · 팀 업무 범위 전면 재정의</div>
+  <div style="margin-top:14px">
+    <a href="전략기획팀%20신입사원%20가이드.md">신입사원 가이드</a>
+    <span class="divider">|</span>
+    <a href="전략기획팀%20운영%20가이드.md">마크다운 원본</a>
+    <span class="divider">|</span>
+    <a href="https://dental-geo-score.vercel.app" target="_blank">GEO 진단 서비스</a>
+  </div>
+  <div style="margin-top:18px;font-size:12px;opacity:.35">다른 팀이 실행에 집중할 때, 전략기획팀은 다음 판을 설계한다.</div>
+</footer>
+
+<script>
+function toggle(el){el.closest('.fcard').classList.toggle('open')}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// stagger
+document.querySelectorAll('.rcards,.domains,.tcards,.krows,.faqs,.dodo,.pcards,.cmp').forEach(p=>{
+  p.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*65)+'ms'});
+});
+</script>
+</body>
+</html>

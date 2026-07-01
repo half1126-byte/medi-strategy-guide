@@ -1,0 +1,7 @@
+{
+  "tool_name": "PowerShell",
+  "tool_input_preview": "{\"command\":\"vercel whoami 2>&1\",\"description\":\"Check Vercel login status\"}",
+  "error": "Exit code 1\n\nError: An unexpected error occurred!\nError: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca\n    at TLSSocket.onConnectSecure (node:internal/tls/wrap:1653:34)\n    at TLSSocket.emit (node:events:508:28)\n    at TLSSocket.emit (node:domain:489:12)\n    at TLSSocket._finishInit (node:internal/tls/wrap:1099:8)\n    at ssl.onhandshakedone (node:internal/tls/wrap:885:12)\nError: An unexpected error occurred!\nError: unable to...",
+  "timestamp": "2026-07-01T00:38:55.113Z",
+  "retry_count": 1
+}
